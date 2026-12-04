@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CSS Дом</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      background: linear-gradient(to bottom, #87ceeb 0%, #e0f6ff 75%, #4caf50 75%, #388e3c 100%);
+      overflow: hidden;
+    }
+
+    /* Контейнер всего дома */
+    .house {
+      position: relative;
+      width: 320px;
+      margin-bottom: 12vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* Дымоходная труба */
+    .chimney {
+      position: absolute;
+      top: 20px;
+      right: 55px;
+      width: 44px;
+      height: 95px;
+      background-color: #7f3322;
+      border-top: 8px solid #5c2316;
+      z-index: 1;
+    }
+
+    /* Треугольная крыша */
+    .roof {
+      position: relative;
+      width: 0;
+      height: 0;
+      border-left: 190px solid transparent;
+      border-right: 190px solid transparent;
+      border-bottom: 150px solid #b83b2a;
+      z-index: 2;
+      filter: drop-shadow(0 4px 4px rgba(0, 0, 0, 0.15));
+    }
+
+    /* Круглое окошко на крыше*/
+    .attic-window {
+      position: absolute;
+      top: 75px;
+      left: -22px;
+      width: 44px;
+      height: 44px;
+      background-color: #a8da;
+      border: 4px solid #ffffff;
+      border-radius: 50%;
+    }
+
+    /* Прямоугольное основание дома */
+    .base {
+      position: relative;
+      width: 320px;
+      height: 220px;
+      background-color: #f4d58d;
+      border-bottom: 14px solid #8d6e63; /* Фундамент */
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      padding: 0 24px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    }
+
+    /* Круглое окно */
+    .window {
+      position: relative;
+      width: 84px;
+      height: 84px;
+      background-color: #a8dadc;
+      border: 6px solid #ffffff;
+      border-radius: 50%;
+      box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.15), 0 2px 6px rgba(0, 0, 0, 0.15);
+      margin-bottom: 20px;
+    }
+
+    /* Рама круглого окна */
+    .window::before,
+    .window::after {
+      content: "";
+      position: absolute;
+      background-color: #ffffff;
+    }
+
+    .window::before {
+      top: 0;
+      left: 50%;
+      width: 4px;
+      height: 100%;
+      transform: translateX(-50%);
+    }
+
+    .window::after {
+      top: 50%;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      transform: translateY(-50%);
+    }
+
+    /* Дверь с ручкой */
+    .door {
+      position: relative;
+      align-self: flex-end;
+      width: 76px;
+      height: 135px;
+      background-color: #6d4c41;
+      border: 5px solid #ffffff;
+      border-bottom: none;
+      border-radius: 6px 6px 0 0;
+    }
+
+    /* Дверная ручка */
+    .door::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      right: 10px;
+      width: 9px;
+      height: 9px;
+      background-color: #ffd166;
+      border-radius: 50%;
+    }
+  </style>
+</head>
+<body>
+  <main class="house">
+    <div class="chimney"></div>
+    <div class="roof">
+      <div class="attic-window"></div>
+    </div>
+    <div class="base">
+      <div class="window"></div>
+      <div class="door"></div>
+    </div>
+  </main>
+</body>
+</html>
